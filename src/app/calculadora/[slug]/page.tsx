@@ -12,7 +12,7 @@ import {
 import { IconeSeta } from '@/components/Marca'
 import { CALCULADORAS, porSlug } from '@/lib/calculadoras'
 import { formularioDe } from '@/lib/calculadoras/tipos'
-import { tituloDeBusca } from '@/lib/seo'
+import { IMAGEM_COMPARTILHAMENTO, tituloDeBusca } from '@/lib/seo'
 import { TODOS_OS_CONJUNTOS } from '@/lib/params/data/todos'
 import { construirRegistro } from '@/lib/params/registry'
 import { aplicarSugestao } from '@/lib/series/sugestao'
@@ -69,6 +69,7 @@ export async function generateMetadata({
       title: `${c.nome} · Cálculo Oficial`,
       description: c.descricaoSeo,
       url: `/calculadora/${c.slug}`,
+      images: [IMAGEM_COMPARTILHAMENTO],
     },
   }
 }

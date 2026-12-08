@@ -117,3 +117,19 @@ export function rotasIndexaveis(): readonly RotaIndexavel[] {
     })),
   ]
 }
+
+/**
+ * Imagem de compartilhamento (WhatsApp, LinkedIn, redes).
+ *
+ * O arquivo é `src/app/opengraph-image.png`, servido pelo Next na raiz. Ele
+ * vale sozinho para as rotas que herdam o `openGraph` do layout; as páginas que
+ * declaram o próprio `openGraph` (calculadora e guia) substituem o objeto
+ * inteiro e precisam repetir a imagem, senão o cartão sai sem figura.
+ */
+export const IMAGEM_COMPARTILHAMENTO = {
+  url: '/opengraph-image.png',
+  width: 1200,
+  height: 630,
+  type: 'image/png',
+  alt: 'Cálculo Oficial: calculadoras com a conta e a norma à mostra',
+}

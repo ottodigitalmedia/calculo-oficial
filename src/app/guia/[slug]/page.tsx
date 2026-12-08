@@ -9,7 +9,7 @@ import { porSlug } from '@/lib/calculadoras'
 import { GUIAS, guiaPorSlug } from '@/lib/guias'
 import { formatarData } from '@/lib/format/moeda'
 import { GRADE } from '@/lib/layout'
-import { tituloDeBusca } from '@/lib/seo'
+import { IMAGEM_COMPARTILHAMENTO, tituloDeBusca } from '@/lib/seo'
 
 /**
  * EP-006 — `/guia/{slug}`.
@@ -42,6 +42,7 @@ export async function generateMetadata({
       title: guia.titulo,
       description: guia.descricaoSeo,
       url: `/guia/${guia.slug}`,
+      images: [IMAGEM_COMPARTILHAMENTO],
       modifiedTime: guia.atualizadoEm,
     },
   }
