@@ -160,6 +160,24 @@ test('a home marca o site', async ({ page }) => {
   expect(tipos).toContain('WebSite')
 })
 
+/**
+ * Sem favicon, a busca mostra um globo genérico ao lado do nome do site — foi
+ * o estado até 14/12/2026. O Google lê o ícone declarado na home e também
+ * pede `/favicon.ico` direto; os dois precisam responder.
+ */
+test('o site tem favicon declarado e servido', async ({ page, request }) => {
+  await page.goto('/')
+  const icones = page.locator('link[rel="icon"]')
+  expect(await icones.count()).toBeGreaterThan(0)
+  for (const href of await icones.evaluateAll((ls) => ls.map((l) => (l as HTMLLinkElement).href))) {
+    expect((await request.get(href)).status(), href).toBe(200)
+  }
+  const ico = await request.get('/favicon.ico')
+  expect(ico.status()).toBe(200)
+  expect(ico.headers()['content-type']).toMatch(/icon/)
+  expect((await request.get('/apple-icon.png')).status()).toBe(200)
+})
+
 // ---------------------------------------------------------------------------
 // Guias
 // ---------------------------------------------------------------------------
